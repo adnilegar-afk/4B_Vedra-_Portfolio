@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosemarie I. Vedra | 4A_Vedra_PersonalPortfolio</title>
+  <meta name="description" content="Personal Digital Portfolio of Rosemarie I. Vedra — BSBA Marketing Management Student (4A), Experienced Retail & Field Sales Professional, and Aspiring International Businesswoman." />
+
+  <!-- Google Fonts: Outfit (Modern Clean Display), Plus Jakarta Sans (Body), JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skyMist: '#F0F9FF',
+            azureTint: '#E0F2FE',
+            cloudWhite: '#FFFFFF',
+            skyPrimary: '#0284C7',
+            skyBright: '#38BDF8',
+            deepOcean: '#0C4A6E',
+            slateInk: '#0F172A',
+            mutedSlate: '#475569',
+            coralAccent: '#E11D48',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'sky-glow': '0 14px 36px -10px rgba(2, 132, 199, 0.22)',
+            'cloud-card': '0 10px 30px -8px rgba(12, 74, 110, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F0F9FF;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Airy Sky-Blue Gradient Mesh Background */
+    .bg-sky-breeze {
+      background-image:
+        radial-gradient(at 8% 5%, rgba(56, 189, 248, 0.18) 0px, transparent 50%),
+        radial-gradient(at 92% 14%, rgba(2, 132, 199, 0.12) 0px, transparent 48%),
+        radial-gradient(at 50% 58%, rgba(224, 242, 254, 0.85) 0px, transparent 58%),
+        radial-gradient(at 85% 92%, rgba(56, 189, 248, 0.14) 0px, transparent 50%);
+    }
+
+    .text-sky-gradient {
+      background: linear-gradient(135deg, #0369A1 0%, #0284C7 50%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-nav-sky {
+      background: rgba(240, 249, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(2, 132, 199, 0.16);
+    }
+
+    .sky-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(2, 132, 199, 0.16);
+      box-shadow: 0 10px 30px -8px rgba(12, 74, 110, 0.07);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .sky-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(2, 132, 199, 0.45);
+      box-shadow: 0 16px 36px -10px rgba(2, 132, 199, 0.18);
+    }
+
+    /* Interactive 3D Flip Card for Skills */
+    .flip-card {
+      perspective: 1000px;
+      min-height: 225px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 225px;
+      transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner,
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    .nav-link.active {
+      color: #0C4A6E;
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(2, 132, 199, 0.4);
+      font-weight: 600;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0F9FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7DD3FC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0284C7;
+    }
+  </style>
+</head>
+<body class="bg-sky-breeze antialiased selection:bg-skyPrimary selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Sky-Blue Status Strip -->
+  <div class="bg-[#E0F2FE] border-b border-skyPrimary/15 text-xs font-mono text-mutedSlate py-2 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-cloud-sun text-skyPrimary"></i>
+        <span class="text-deepOcean font-semibold tracking-wide">4A_Vedra_PersonalPortfolio</span>
+        <span class="hidden sm:inline text-skyPrimary/30">•</span>
+        <span class="hidden sm:inline">BSBA Marketing Management • Section 4A</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-skyPrimary"></i>
+          <span>Opol Community College, PH</span>
+        </span>
+        <span class="text-skyPrimary/30">|</span>
+        <span id="ph-live-clock" class="text-deepOcean font-medium">Loading PHT...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Sky-Blue Navigation Header -->
+  <header class="sticky top-0 z-40 glass-nav-sky">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Monogram Emblem -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-skyPrimary to-skyBright text-white flex items-center justify-center font-display font-extrabold text-lg shadow-sky-glow group-hover:scale-105 transition-transform">
+            RV
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-lg tracking-tight text-deepOcean block">Rosemarie Vedra</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-skyPrimary">Section 4A • Portfolio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu (All 9 Required Sections) -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
+          <a href="#home" class="nav-link active px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">Home</a>
+          <a href="#about" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">About Me</a>
+          <a href="#education" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">Education</a>
+          <a href="#skills" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">My Skills</a>
+          <a href="#experiences" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">My Experiences</a>
+          <a href="#achievements" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">My Achievements</a>
+          <a href="#hobbies" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">My Hobbies</a>
+          <a href="#goals" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">My Goals</a>
+          <a href="#community" class="nav-link px-3 py-1.5 rounded-full text-xs font-medium border border-transparent text-mutedSlate hover:text-deepOcean transition">Community</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 xl:hidden">
+          <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="p-2.5 rounded-2xl bg-white border border-skyPrimary/25 text-deepOcean hover:border-skyPrimary transition shadow-sm">
+            <i class="fa-solid fa-bars text-base" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#F0F9FF]/95 backdrop-blur-lg border-b border-skyPrimary/15 px-4 pt-2 pb-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a href="#home" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">01. Home</a>
+        <a href="#about" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">02. About Me</a>
+        <a href="#education" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">03. Education</a>
+        <a href="#skills" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">04. My Skills</a>
+        <a href="#experiences" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">05. My Experiences</a>
+        <a href="#achievements" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">06. My Achievements</a>
+        <a href="#hobbies" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">07. My Hobbies</a>
+        <a href="#goals" class="mobile-nav-link px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">08. My Goals</a>
+        <a href="#community" class="mobile-nav-link col-span-2 sm:col-span-1 px-3.5 py-2.5 rounded-2xl bg-white border border-skyPrimary/15 text-xs font-medium text-deepOcean hover:border-skyPrimary">09. Community Works</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-24 sm:space-y-32">
+
+    <!-- ===================================================================== -->
+    <!-- 01. HOME                                                              -->
+    <!-- ===================================================================== -->
+    <section id="home" class="scroll-mt-24 pt-2">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Identity, Personal Tagline & Welcome -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-skyPrimary/25 text-skyPrimary font-mono text-xs shadow-sm">
+            <i class="fa-solid fa-sparkles text-[11px]"></i>
+            <span>PERSONAL DIGITAL PORTFOLIO • SECTION 4A</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.06] text-deepOcean">
+              Rosemarie <span class="text-sky-gradient">I. Vedra</span>
+            </h1>
+            <p class="font-display text-lg sm:text-2xl font-semibold text-skyPrimary leading-snug">
+              “A dreamer with a determined heart, building a better future through faith, hard work, and perseverance.”
+            </p>
+          </div>
+
+          <p class="text-mutedSlate text-base sm:text-lg leading-relaxed max-w-2xl">
+            Welcome to my digital portfolio! I am a motivated and responsible 4th-year <span class="text-deepOcean font-semibold">BSBA Marketing Management</span> student at <span class="text-deepOcean font-semibold">Opol Community College</span> with hands-on work experience in retail sales, field telecommunications, hospitality, and customer relations—striving to launch my career as a Marketing Assistant and grow into an international businesswoman.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#experiences" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-skyPrimary to-deepOcean text-white font-semibold text-sm hover:brightness-110 transition shadow-sky-glow flex items-center gap-2">
+              <span>Explore My Experience</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="#goals" class="px-6 py-3.5 rounded-full bg-white border border-skyPrimary/30 text-deepOcean font-semibold text-sm hover:bg-azureTint transition flex items-center gap-2">
+              <i class="fa-solid fa-plane-up text-skyPrimary"></i>
+              <span>My Goals & Vision</span>
+            </a>
+            <button onclick="copyPortfolioUrl()" class="w-11 h-11 rounded-full bg-white border border-skyPrimary/25 text-mutedSlate hover:text-skyPrimary hover:border-skyPrimary transition flex items-center justify-center" title="Copy Portfolio Link">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Sky-Blue Framed Portrait Card -->
+        <div class="lg:col-span-5">
+          <div class="sky-card rounded-[2rem] p-5 sm:p-6 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-skyBright/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-skyPrimary/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Portrait Container -->
+            <div class="relative aspect-[4/5] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-b from-white via-skyMist to-azureTint border border-skyPrimary/25 shadow-inner flex flex-col items-center justify-center">
+              <img 
+                id="profile-photo" 
+                src="vvvv.jpeg" 
+                alt="Rosemarie I. Vedra Portrait" 
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+              />
+
+              <!-- Clean Monogram Fallback -->
+              <div id="photo-fallback" class="hidden flex flex-col items-center justify-center text-center p-6 space-y-3">
+                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-skyPrimary to-skyBright flex items-center justify-center shadow-sky-glow text-white">
+                  <span class="font-display text-4xl font-extrabold">RV</span>
+                </div>
+                <p class="font-display font-bold text-2xl text-deepOcean">Rosemarie I. Vedra</p>
+                <p class="font-mono text-xs text-skyPrimary">BSBA Marketing Management • 4A</p>
+              </div>
+
+              <!-- Floating Sky-Blue Nameplate -->
+              <div class="absolute bottom-3 left-3 right-3 p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-skyPrimary/20 flex items-center justify-between shadow-sm">
+                <div>
+                  <p class="text-[10px] font-mono text-skyPrimary uppercase tracking-wider">BSBA Marketing Management • 4A</p>
+                  <p class="text-xs text-deepOcean font-bold">Opol Community College</p>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-azureTint text-skyPrimary flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-user-check"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlights Bento Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div class="sky-card rounded-3xl p-5">
+          <div class="w-10 h-10 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center mb-3">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <p class="font-display text-2xl font-bold text-deepOcean">4 Work Roles</p>
+          <p class="text-xs text-mutedSlate mt-1">Retail, Telecom Field Sales, Barista & Mall Operations</p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-5">
+          <div class="w-10 h-10 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center mb-3">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <p class="font-display text-2xl font-bold text-skyPrimary">With Honors</p>
+          <p class="text-xs text-mutedSlate mt-1">Senior High School Academic Excellence</p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-5">
+          <div class="w-10 h-10 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center mb-3">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <p class="font-display text-2xl font-bold text-deepOcean">15 Certificates</p>
+          <p class="text-xs text-mutedSlate mt-1">Seminars & Professional Training Programs</p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-5">
+          <div class="w-10 h-10 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center mb-3">
+            <i class="fa-solid fa-globe-asia"></i>
+          </div>
+          <p class="font-display text-2xl font-bold text-deepOcean">Global Vision</p>
+          <p class="text-xs text-mutedSlate mt-1">Marketing Assistant to International Business</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 02. ABOUT ME                                                          -->
+    <!-- ===================================================================== -->
+    <section id="about" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">02 / Determination, Faith & Character</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">About Me</h2>
+        <p class="text-sm text-mutedSlate mt-2">
+          Driven by faith, grounded in real work experience, and committed to continuous personal and professional growth.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Main Narrative Card -->
+        <div class="lg:col-span-7 sky-card rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-azureTint text-skyPrimary font-mono text-xs font-medium">
+              <i class="fa-solid fa-id-card"></i>
+              <span>PERSONAL OVERVIEW</span>
+            </span>
+            <h3 class="font-serifDisplay font-display text-2xl sm:text-3xl font-bold text-deepOcean">
+              A Motivated & Responsible Marketing Student Ready to Make an Impact
+            </h3>
+            <p class="text-mutedSlate leading-relaxed text-sm sm:text-base">
+              I am a <span class="text-deepOcean font-semibold">motivated and responsible Business Administration student</span> majoring in Marketing Management at <span class="text-deepOcean font-semibold">Opol Community College (Section 4A)</span>. With hands-on work experience across retail sales, telecommunications field promotion, food and beverage service, and facility operations, I bring strong interpersonal skills, reliability, and a genuine willingness to learn.
+            </p>
+            <p class="text-mutedSlate leading-relaxed text-sm sm:text-base">
+              Guided by my personal motto—<span class="text-skyPrimary font-semibold">“A dreamer with a determined heart, building a better future through faith, hard work, and perseverance”</span>—I am committed to professional growth, teamwork, and contributing positively to the success of every organization I serve.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-skyPrimary/15 grid grid-cols-3 gap-4 text-center">
+            <div>
+              <span class="block font-display font-bold text-xl text-deepOcean">Faith-Driven</span>
+              <span class="text-xs text-mutedSlate">Anchored in Purpose</span>
+            </div>
+            <div class="border-x border-skyPrimary/15">
+              <span class="block font-display font-bold text-xl text-skyPrimary">Hardworking</span>
+              <span class="text-xs text-mutedSlate">4+ Work Experiences</span>
+            </div>
+            <div>
+              <span class="block font-display font-bold text-xl text-deepOcean">Team-Oriented</span>
+              <span class="text-xs text-mutedSlate">People-First Mindset</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Values Cards -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
+          <div class="sky-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-hands-praying"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-deepOcean">Faith & Perseverance</h4>
+              <p class="text-xs text-mutedSlate leading-relaxed">Remaining grounded in faith while pushing forward through every challenge with resilience.</p>
+            </div>
+          </div>
+
+          <div class="sky-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-deepOcean">Strong Interpersonal Skills</h4>
+              <p class="text-xs text-mutedSlate leading-relaxed">Building genuine rapport with customers, colleagues, and management through warmth and respect.</p>
+            </div>
+          </div>
+
+          <div class="sky-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-deepOcean">Willingness to Learn</h4>
+              <p class="text-xs text-mutedSlate leading-relaxed">Eagerly absorbing new marketing strategies, workplace tools, and feedback to grow continuously.</p>
+            </div>
+          </div>
+
+          <div class="sky-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-people-carry-box"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-deepOcean">Teamwork & Accountability</h4>
+              <p class="text-xs text-mutedSlate leading-relaxed">Taking ownership of assigned responsibilities and supporting teammates toward shared success.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 03. EDUCATION                                                         -->
+    <!-- ===================================================================== -->
+    <section id="education" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">03 / Academic Foundation</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">Educational Background</h2>
+        <p class="text-sm text-mutedSlate mt-2">
+          My academic progression from elementary foundations to 4th-year college marketing studies.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- College -->
+        <div class="sky-card rounded-[2rem] p-7 border-t-4 border-t-skyPrimary flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-skyPrimary text-white font-mono text-xs">4th Year Undergraduate</span>
+            <h3 class="font-display text-2xl font-bold text-deepOcean">
+              Opol Community College
+            </h3>
+            <p class="text-sm font-semibold text-skyPrimary">
+              Bachelor of Science in Business Administration — Major in Marketing Management
+            </p>
+            <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+              Currently in my 4th year (Section 4A), developing analytical, promotional, and strategic business competencies through classroom research, presentations, and practical fieldwork.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-skyPrimary/15 font-mono text-xs text-deepOcean">
+            <i class="fa-solid fa-graduation-cap text-skyPrimary mr-1.5"></i> Tertiary Education
+          </div>
+        </div>
+
+        <!-- Senior High School -->
+        <div class="sky-card rounded-[2rem] p-7 border-t-4 border-t-skyBright flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-azureTint text-deepOcean font-mono text-xs font-semibold">Graduated With Honors</span>
+            <h3 class="font-display text-2xl font-bold text-deepOcean">
+              Bonbin National High School
+            </h3>
+            <p class="text-sm font-semibold text-skyPrimary">
+              Senior High School
+            </p>
+            <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+              Demonstrated strong scholastic dedication, teamwork, and discipline, graduating <strong class="text-deepOcean">With Honors</strong>.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-skyPrimary/15 font-mono text-xs text-deepOcean">
+            <i class="fa-solid fa-award text-skyPrimary mr-1.5"></i> Secondary Education
+          </div>
+        </div>
+
+        <!-- Elementary -->
+        <div class="sky-card rounded-[2rem] p-7 border-t-4 border-t-deepOcean flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-azureTint text-deepOcean font-mono text-xs">Primary Foundation</span>
+            <h3 class="font-display text-2xl font-bold text-deepOcean">
+              Corrales Elementary School
+            </h3>
+            <p class="text-sm font-semibold text-skyPrimary">
+              Elementary Education
+            </p>
+            <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+              Completed my elementary education with strong foundational values in cooperation, curiosity, and perseverance.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-skyPrimary/15 font-mono text-xs text-deepOcean">
+            <i class="fa-solid fa-book-open text-skyPrimary mr-1.5"></i> Elementary Education
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 04. MY SKILLS (Interactive Filter + 3D Flip Cards)                    -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">04 / Core Competencies</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">Skills & Talents</h2>
+          <p class="text-xs text-mutedSlate mt-1">Hover or tap any card to flip and see how each competency is applied.</p>
+        </div>
+
+        <div id="skill-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="skill-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-skyPrimary text-white transition shadow-sm">All 5 Core Skills</button>
+          <button data-filter="marketing" class="skill-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-skyPrimary/20 text-mutedSlate hover:text-deepOcean transition">Marketing & Customer Care</button>
+          <button data-filter="strategy" class="skill-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-skyPrimary/20 text-mutedSlate hover:text-deepOcean transition">Problem Solving & Organization</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1. Critical Thinking and Problem-Solving -->
+        <div class="flip-card skill-item cursor-pointer" data-category="strategy" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front sky-card p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg"><i class="fa-solid fa-lightbulb"></i></span>
+                <span class="font-mono text-[10px] uppercase text-skyPrimary">Analytical</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-deepOcean">Critical Thinking & Problem-Solving</h3>
+                <p class="text-xs text-mutedSlate mt-1.5">Analyzing situations, identifying challenges, and evaluating sound solutions.</p>
+              </div>
+              <span class="text-[11px] font-mono text-skyPrimary">Tap / Hover to flip →</span>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-skyPrimary to-deepOcean text-white p-6 flex flex-col justify-between shadow-sky-glow">
+              <span class="font-mono text-xs uppercase text-sky-200">In Practice</span>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Ability to analyze situations, identify challenges, evaluate possible solutions, and make sound decisions to achieve effective results in both academic case studies and frontline store operations.
+              </p>
+              <span class="text-[11px] font-mono text-sky-200">Core Strength</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Marketing and Sales Support -->
+        <div class="flip-card skill-item cursor-pointer" data-category="marketing" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front sky-card p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg"><i class="fa-solid fa-bullhorn"></i></span>
+                <span class="font-mono text-[10px] uppercase text-skyPrimary">Commerce</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-deepOcean">Marketing & Sales Support</h3>
+                <p class="text-xs text-mutedSlate mt-1.5">Promoting products and services, assisting shoppers, and driving sales goals.</p>
+              </div>
+              <span class="text-[11px] font-mono text-skyPrimary">Tap / Hover to flip →</span>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-skyPrimary to-deepOcean text-white p-6 flex flex-col justify-between shadow-sky-glow">
+              <span class="font-mono text-xs uppercase text-sky-200">In Practice</span>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Proven knowledge of basic marketing and sales activities—including merchandising at Gaisano Bulua, field promotion at Smart Telecommunications, and menu upselling at Coffee Break.
+              </p>
+              <span class="text-[11px] font-mono text-sky-200">Major Competency</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Time Management and Organization -->
+        <div class="flip-card skill-item cursor-pointer" data-category="strategy" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front sky-card p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg"><i class="fa-solid fa-calendar-check"></i></span>
+                <span class="font-mono text-[10px] uppercase text-skyPrimary">Productivity</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-deepOcean">Time Management & Organization</h3>
+                <p class="text-xs text-mutedSlate mt-1.5">Prioritizing tasks, managing schedules, and meeting deadlines efficiently.</p>
+              </div>
+              <span class="text-[11px] font-mono text-skyPrimary">Tap / Hover to flip →</span>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-skyPrimary to-deepOcean text-white p-6 flex flex-col justify-between shadow-sky-glow">
+              <span class="font-mono text-xs uppercase text-sky-200">In Practice</span>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Ability to prioritize tasks, manage schedules, meet deadlines, and organize responsibilities efficiently while maintaining high productivity across school and work commitments.
+              </p>
+              <span class="text-[11px] font-mono text-sky-200">Proven Habit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Handling Customer Concerns -->
+        <div class="flip-card skill-item cursor-pointer" data-category="marketing" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front sky-card p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg"><i class="fa-solid fa-headset"></i></span>
+                <span class="font-mono text-[10px] uppercase text-skyPrimary">Customer Care</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-deepOcean">Handling Customer Concerns</h3>
+                <p class="text-xs text-mutedSlate mt-1.5">Attentive listening, calm responses, and practical solutions for satisfaction.</p>
+              </div>
+              <span class="text-[11px] font-mono text-skyPrimary">Tap / Hover to flip →</span>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-skyPrimary to-deepOcean text-white p-6 flex flex-col justify-between shadow-sky-glow">
+              <span class="font-mono text-xs uppercase text-sky-200">In Practice</span>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Ability to listen attentively to customer needs, understand complaints, respond professionally, and provide appropriate solutions to ensure lasting customer satisfaction.
+              </p>
+              <span class="text-[11px] font-mono text-sky-200">Service Excellence</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Communication Skills -->
+        <div class="flip-card skill-item cursor-pointer sm:col-span-2 lg:col-span-2" data-category="marketing" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front sky-card p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg"><i class="fa-solid fa-comments"></i></span>
+                <span class="font-mono text-[10px] uppercase text-skyPrimary">Interpersonal</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-deepOcean">Communication Skills</h3>
+                <p class="text-xs sm:text-sm text-mutedSlate mt-1.5">Expressing ideas clearly and professionally while maintaining positive working relationships.</p>
+              </div>
+              <span class="text-[11px] font-mono text-skyPrimary">Tap / Hover to flip →</span>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-skyPrimary to-deepOcean text-white p-6 flex flex-col justify-between shadow-sky-glow">
+              <span class="font-mono text-xs uppercase text-sky-200">In Practice</span>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Ability to express ideas clearly and professionally, listen effectively, and maintain positive working relationships with customers, colleagues, and management across retail, field sales, and academic team presentations.
+              </p>
+              <span class="text-[11px] font-mono text-sky-200">Core Strength</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 05. MY EXPERIENCES (Expandable Work Experience Accordion)             -->
+    <!-- ===================================================================== -->
+    <section id="experiences" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">05 / Industry & Service Track Record</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">Work Experience</h2>
+        <p class="text-sm text-mutedSlate mt-2">
+          Click any role below to inspect my duties, customer service contributions, and workplace discipline.
+        </p>
+      </div>
+
+      <div class="space-y-4 max-w-4xl mx-auto">
+        <!-- Exp 1: Sales Clerk – Gaisano Bulua -->
+        <div class="sky-card rounded-3xl overflow-hidden">
+          <button onclick="toggleExperience(this)" class="w-full p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-azureTint/40 transition">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center font-display font-bold text-lg shrink-0">
+                01
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-deepOcean">Sales Clerk</h3>
+                  <span class="px-3 py-0.5 rounded-full bg-skyPrimary/15 text-skyPrimary font-mono text-xs font-semibold">Gaisano Bulua</span>
+                </div>
+                <p class="text-xs sm:text-sm text-mutedSlate">Retail Customer Assistance, Merchandising & Sales Operations</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-skyPrimary transition-transform duration-300 rotate-180 self-end sm:self-center"></i>
+          </button>
+          <div class="exp-body px-6 pb-6 pt-2 border-t border-skyPrimary/10 text-sm text-mutedSlate">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Assisted customers with product inquiries and purchases.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Maintained product displays and ensured merchandise was properly arranged.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Provided friendly customer service and supported daily sales operations.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Assisted in maintaining cleanliness and organization of the sales area.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exp 2: Housekeeping Staff – Ayala Malls -->
+        <div class="sky-card rounded-3xl overflow-hidden">
+          <button onclick="toggleExperience(this)" class="w-full p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-azureTint/40 transition">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center font-display font-bold text-lg shrink-0">
+                02
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-deepOcean">Housekeeping Staff</h3>
+                  <span class="px-3 py-0.5 rounded-full bg-skyBright/20 text-deepOcean font-mono text-xs font-semibold">Ayala Malls</span>
+                </div>
+                <p class="text-xs sm:text-sm text-mutedSlate">Facility Sanitation, Orderliness & Workplace Safety Standards</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-skyPrimary transition-transform duration-300 self-end sm:self-center"></i>
+          </button>
+          <div class="exp-body hidden px-6 pb-6 pt-2 border-t border-skyPrimary/10 text-sm text-mutedSlate">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Maintained cleanliness and orderliness of mall facilities and common areas.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Performed routine cleaning and sanitation to ensure a safe and comfortable environment.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Responded to housekeeping requests and followed workplace cleanliness standards.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Demonstrated teamwork, discipline, and attention to detail.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exp 3: Field Sales Clerk – Smart Telecommunications -->
+        <div class="sky-card rounded-3xl overflow-hidden">
+          <button onclick="toggleExperience(this)" class="w-full p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-azureTint/40 transition">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center font-display font-bold text-lg shrink-0">
+                03
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-deepOcean">Field Sales Clerk</h3>
+                  <span class="px-3 py-0.5 rounded-full bg-skyPrimary/15 text-skyPrimary font-mono text-xs font-semibold">Smart Telecommunications</span>
+                </div>
+                <p class="text-xs sm:text-sm text-mutedSlate">Product Promotion, Customer Acquisition & Field Relationship Building</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-skyPrimary transition-transform duration-300 self-end sm:self-center"></i>
+          </button>
+          <div class="exp-body hidden px-6 pb-6 pt-2 border-t border-skyPrimary/10 text-sm text-mutedSlate">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Promoted telecommunications products and services to potential customers.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Assisted customers with inquiries about available products, plans, and services.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Supported sales activities and customer acquisition in assigned field locations.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Built positive customer relationships through effective communication.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exp 4: Barista / Sales Clerk – Coffee Break -->
+        <div class="sky-card rounded-3xl overflow-hidden">
+          <button onclick="toggleExperience(this)" class="w-full p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-azureTint/40 transition">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center font-display font-bold text-lg shrink-0">
+                04
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-deepOcean">Barista / Sales Clerk</h3>
+                  <span class="px-3 py-0.5 rounded-full bg-skyBright/20 text-deepOcean font-mono text-xs font-semibold">Coffee Break</span>
+                </div>
+                <p class="text-xs sm:text-sm text-mutedSlate">Beverage Preparation, POS Order Processing & Customer Hospitality</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-skyPrimary transition-transform duration-300 self-end sm:self-center"></i>
+          </button>
+          <div class="exp-body hidden px-6 pb-6 pt-2 border-t border-skyPrimary/10 text-sm text-mutedSlate">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Prepared and served coffee and other beverages according to customer orders.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Assisted customers with menu selections and product recommendations.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Processed customer orders and payments accurately.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-skyPrimary text-xs mt-1"></i> Maintained cleanliness and organization of the service area while providing friendly service.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 06. MY ACHIEVEMENTS (Interactive Spotlight Showcase)                  -->
+    <!-- ===================================================================== -->
+    <section id="achievements" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">06 / Honors & Certifications</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">Achievements & Certificates</h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="achievement-counter" class="font-mono text-xs text-mutedSlate mr-1">01 / 02</span>
+          <button id="prev-achievement" aria-label="Previous Achievement" class="w-10 h-10 rounded-full bg-white border border-skyPrimary/25 hover:border-skyPrimary text-deepOcean flex items-center justify-center transition">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+          </button>
+          <button id="next-achievement" aria-label="Next Achievement" class="w-10 h-10 rounded-full bg-skyPrimary text-white hover:brightness-105 flex items-center justify-center transition shadow-sky-glow">
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 sky-card rounded-[2rem] p-7 sm:p-10 bg-gradient-to-br from-white via-skyMist to-azureTint border-skyPrimary/30 flex flex-col justify-between min-h-[270px]" id="achievement-spotlight"></div>
+        <div class="lg:col-span-5 flex flex-col justify-center gap-4" id="achievement-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 07. MY HOBBIES (Hobbies & Personal Aspirations Toggle)                -->
+    <!-- ===================================================================== -->
+    <section id="hobbies" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">07 / Passions & Dream Adventures</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">Hobbies, Interests & Aspirations</h2>
+        </div>
+
+        <div class="inline-flex p-1.5 rounded-full bg-white border border-skyPrimary/20 shadow-sm">
+          <button id="tab-current-hobbies" onclick="switchHobbyView('current')" class="px-5 py-2 rounded-full text-xs font-semibold bg-skyPrimary text-white transition">
+            Hobbies & Interests
+          </button>
+          <button id="tab-future-hobbies" onclick="switchHobbyView('try')" class="px-5 py-2 rounded-full text-xs font-medium text-mutedSlate hover:text-deepOcean transition">
+            Personal Aspirations
+          </button>
+        </div>
+      </div>
+
+      <!-- Current Hobbies & Interests -->
+      <div id="hobbies-current" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="sky-card rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Traveling & Exploring</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Interested in discovering new places, experiencing different environments, and learning from other people.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Business & Marketing Trends</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Enjoy exploring innovative business ideas, marketing strategies, sales techniques, and consumer behavior.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg">
+            <i class="fa-solid fa-arrow-up-right-dots"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Personal Growth</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Interested in developing self-confidence, sharpening professional skills, and becoming more productive every day.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Community Involvement</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Enjoy participating in collaborative activities that promote teamwork, cooperation, and helping others.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 space-y-3 sm:col-span-2">
+          <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg">
+            <i class="fa-solid fa-headphones"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Listening to Music</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Enjoy listening to uplifting and relaxing music as a peaceful way to recharge and maintain a positive mindset.
+          </p>
+        </div>
+      </div>
+
+      <!-- Personal Aspirations -->
+      <div id="hobbies-try" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="sky-card rounded-3xl p-6 border-skyPrimary/30 space-y-2.5">
+          <span class="px-3 py-1 rounded-full bg-azureTint text-skyPrimary font-mono text-xs font-semibold">Aspiration #01</span>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Launch Career as a Marketing Assistant</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Start my career in the Philippines by gaining hands-on experience as a Marketing Assistant and developing strong industry skills.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 border-skyPrimary/30 space-y-2.5">
+          <span class="px-3 py-1 rounded-full bg-azureTint text-skyPrimary font-mono text-xs font-semibold">Aspiration #02</span>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Complete My Dream Course</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Fulfill my dream of pursuing and completing the course I truly want to further expand my knowledge and capabilities.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 border-skyPrimary/30 space-y-2.5">
+          <span class="px-3 py-1 rounded-full bg-azureTint text-skyPrimary font-mono text-xs font-semibold">Aspiration #03</span>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Travel to Thailand & Experience Culture</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Travel to Thailand, explore its beautiful landmarks, and experience its rich culture and traditions firsthand.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 border-skyPrimary/30 space-y-2.5">
+          <span class="px-3 py-1 rounded-full bg-azureTint text-skyPrimary font-mono text-xs font-semibold">Aspiration #04</span>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Build an International Career</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Explore global career pathways and gain rewarding international work experience abroad.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-6 border-skyPrimary/30 space-y-2.5 sm:col-span-2">
+          <span class="px-3 py-1 rounded-full bg-azureTint text-skyPrimary font-mono text-xs font-semibold">Aspiration #05</span>
+          <h3 class="font-display font-bold text-xl text-deepOcean">Establish My Own Global Business</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Establish my own business and build successful business connections and transactions with clients and partners around the world.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 08. MY GOALS                                                          -->
+    <!-- ===================================================================== -->
+    <section id="goals" class="scroll-mt-24">
+      <div class="sky-card rounded-[2.25rem] p-7 sm:p-11 bg-gradient-to-br from-white via-skyMist to-azureTint border-skyPrimary/25">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">08 / Purpose & Roadmap</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">Personal & Career Goals</h2>
+          <p class="text-sm text-mutedSlate mt-2">
+            Building a purposeful life grounded in faith, financial independence, and global entrepreneurship.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Personal Goals -->
+          <div class="rounded-3xl bg-white/95 border border-skyPrimary/20 p-6 sm:p-8 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-deepOcean">Personal Goals</h3>
+            </div>
+            <ul class="space-y-3 text-sm text-mutedSlate">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-skyPrimary mt-1"></i>
+                <span>Achieve <strong class="text-deepOcean">financial independence</strong> through hard work, discipline, and proper financial management.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-skyPrimary mt-1"></i>
+                <span>Pursue and complete my <strong class="text-deepOcean">dream course</strong> to improve my knowledge and skills.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-skyPrimary mt-1"></i>
+                <span>Travel to different countries, especially <strong class="text-skyPrimary">Thailand</strong>, and experience diverse cultures and traditions.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-skyPrimary mt-1"></i>
+                <span>Continue improving myself personally, emotionally, and professionally.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-skyPrimary mt-1"></i>
+                <span>Build a better future for myself and my family while <strong class="text-deepOcean">remaining grounded in my faith</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Career Goals -->
+          <div class="rounded-3xl bg-white/95 border border-skyPrimary/20 p-6 sm:p-8 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-lg">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-deepOcean">Career Goals</h3>
+            </div>
+            <ul class="space-y-3 text-sm text-mutedSlate">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-star text-skyPrimary mt-1 text-xs"></i>
+                <span>Start my professional career as a <strong class="text-deepOcean">Marketing Assistant in the Philippines</strong> to gain valuable industry experience.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-star text-skyPrimary mt-1 text-xs"></i>
+                <span>Develop strong expertise in <strong class="text-deepOcean">marketing, sales, customer relations, and business management</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-star text-skyPrimary mt-1 text-xs"></i>
+                <span>Gain <strong class="text-deepOcean">international work experience</strong> and explore rewarding career opportunities abroad.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-star text-skyPrimary mt-1 text-xs"></i>
+                <span>Establish my own business and develop professional connections with clients and partners worldwide.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-star text-skyPrimary mt-1 text-xs"></i>
+                <span>Become a <strong class="text-skyPrimary">successful and independent businesswoman</strong> with international reach.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 09. COMMUNITY INVOLVEMENT AND ENGAGEMENT                              -->
+    <!-- ===================================================================== -->
+    <section id="community" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-skyPrimary block mb-2">09 / Collaboration & Campus Engagement</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-deepOcean">Community Involvement & Engagement</h2>
+        <p class="text-sm text-mutedSlate mt-2">
+          Active participation, teamwork, and shared accountability across academic and school initiatives.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="sky-card rounded-3xl p-7 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-xl">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <span class="font-mono text-[11px] text-skyPrimary uppercase block">Academic Engagement</span>
+          <h3 class="font-display text-xl font-bold text-deepOcean">Classroom Participation</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Actively participates in classroom discussions, group activities, and academic presentations.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-7 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-xl">
+            <i class="fa-solid fa-people-arrows"></i>
+          </div>
+          <span class="font-mono text-[11px] text-skyPrimary uppercase block">Team Synergy</span>
+          <h3 class="font-display text-xl font-bold text-deepOcean">Group Projects & Collaboration</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Works effectively with classmates in completing academic projects, sharing ideas, and achieving common objectives.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-7 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-xl">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+          </div>
+          <span class="font-mono text-[11px] text-skyPrimary uppercase block">Analytical Growth</span>
+          <h3 class="font-display text-xl font-bold text-deepOcean">Research & Academic Activities</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Participates in business research, case studies, and academic presentations to develop analytical and problem-solving skills.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-7 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-xl">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <span class="font-mono text-[11px] text-skyPrimary uppercase block">Campus Life</span>
+          <h3 class="font-display text-xl font-bold text-deepOcean">School Events & Activities</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Engages in school programs, seminars, and activities that promote teamwork, communication, and personal development.
+          </p>
+        </div>
+
+        <div class="sky-card rounded-3xl p-7 space-y-3 sm:col-span-2">
+          <div class="w-12 h-12 rounded-2xl bg-azureTint text-skyPrimary flex items-center justify-center text-xl">
+            <i class="fa-solid fa-shield-check"></i>
+          </div>
+          <span class="font-mono text-[11px] text-skyPrimary uppercase block">Ownership & Initiative</span>
+          <h3 class="font-display text-xl font-bold text-deepOcean">Leadership & Responsibility</h3>
+          <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">
+            Demonstrates initiative, cooperation, and accountability whenever assigned academic tasks and group responsibilities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sky-Blue Executive Footer -->
+  <footer class="border-t border-skyPrimary/15 bg-[#E0F2FE] mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-8 border-b border-skyPrimary/15">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-skyPrimary to-skyBright text-white flex items-center justify-center font-display font-extrabold text-sm">RV</span>
+            <span class="font-display font-bold text-xl text-deepOcean">4A_Vedra_PersonalPortfolio</span>
+          </div>
+          <p class="text-xs text-mutedSlate max-w-md">
+            Crafted with determination and faith by <strong class="text-deepOcean">Rosemarie I. Vedra</strong> (Section 4A) — BSBA Marketing Management, Opol Community College.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="runLinkDiagnostics()" class="px-4 py-2.5 rounded-full bg-white border border-skyPrimary/25 hover:border-skyPrimary text-xs font-medium text-deepOcean transition flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-skyPrimary"></i>
+            <span>Verify All 9 Sections</span>
+          </button>
+          <a href="#home" class="px-5 py-2.5 rounded-full bg-skyPrimary text-white font-semibold text-xs hover:brightness-105 transition flex items-center gap-1.5 shadow-sky-glow">
+            <span>Back to Top</span>
+            <i class="fa-solid fa-arrow-up"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedSlate font-mono">
+        <span>© 2026 Rosemarie I. Vedra. All Rights Reserved.</span>
+        <span>“Building a better future through faith, hard work, and perseverance.”</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Toast Notification Helper
+    function showToast(title, message, iconClass = 'fa-circle-check') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-white border border-skyPrimary/35 text-slateInk px-4 py-3.5 rounded-2xl shadow-sky-glow flex items-start gap-3 transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <i class="fa-solid ${iconClass} text-skyPrimary mt-0.5"></i>
+        <div class="text-xs">
+          <p class="font-bold text-deepOcean">${title}</p>
+          <p class="text-mutedSlate mt-0.5">${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // 2. Live Philippine Time
+    function updateLiveClock() {
+      const clockEl = document.getElementById('ph-live-clock');
+      if (!clockEl) return;
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-PH', {
+          timeZone: 'Asia/Manila',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+        clockEl.textContent = `${formatter.format(now)} PHT`;
+      } catch (err) {
+        clockEl.textContent = new Date().toLocaleTimeString();
+      }
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    // 3. Mobile Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+      });
+    });
+
+    // 4. Scroll-Spy Active Navigation
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let currentSection = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 140;
+        if (window.scrollY >= sectionTop) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // 5. Copy Portfolio Link
+    function copyPortfolioUrl() {
+      const textToCopy = window.location.href.startsWith('http')
+        ? window.location.href
+        : '4A_Vedra_PersonalPortfolio';
+      const tempInput = document.createElement('input');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to Clipboard', `Copied: ${textToCopy}`);
+      } catch (err) {
+        showToast('Portfolio ID', '4A_Vedra_PersonalPortfolio');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 6. Skills Filter
+    const filterButtons = document.querySelectorAll('.skill-filter-btn');
+    const skillItems = document.querySelectorAll('.skill-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-skyPrimary', 'text-white', 'font-semibold');
+          b.classList.add('bg-white', 'border', 'border-skyPrimary/20', 'text-mutedSlate');
+        });
+        btn.classList.add('active', 'bg-skyPrimary', 'text-white', 'font-semibold');
+        btn.classList.remove('bg-white', 'border', 'border-skyPrimary/20', 'text-mutedSlate');
+
+        skillItems.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          if (selected === 'all' || cat === selected) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 7. Experience Accordion
+    function toggleExperience(buttonEl) {
+      const body = buttonEl.nextElementSibling;
+      const icon = buttonEl.querySelector('.fa-chevron-down');
+      const isHidden = body.classList.toggle('hidden');
+      if (icon) {
+        icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
+    }
+
+    // 8. Achievements Spotlight Deck
+    const achievementsData = [
+      {
+        badge: 'Academic Excellence',
+        year: 'Senior High School',
+        title: 'Graduated With Honors',
+        institution: 'Bonbin National High School',
+        description: 'Recognized for consistent scholastic achievement, dedication to coursework, and exemplary student discipline throughout Senior High School.',
+        icon: 'fa-award'
+      },
+      {
+        badge: 'Professional & Skill Development',
+        year: '15 Certified Programs',
+        title: 'Seminars and Trainings',
+        institution: 'Business, Marketing & Personal Development Workshops',
+        description: 'Earned 15 certificates from various seminars and training programs, strengthening competencies in marketing, customer relations, and professional readiness.',
+        icon: 'fa-certificate'
+      }
+    ];
+
+    let currentAchievementIdx = 0;
+
+    function renderAchievements() {
+      const spotlight = document.getElementById('achievement-spotlight');
+      const listContainer = document.getElementById('achievement-list');
+      const counter = document.getElementById('achievement-counter');
+      const activeItem = achievementsData[currentAchievementIdx];
+
+      counter.textContent = `0${currentAchievementIdx + 1} / 0${achievementsData.length}`;
+
+      spotlight.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-skyPrimary text-white font-mono text-xs font-semibold">
+              ${activeItem.badge}
+            </span>
+            <span class="font-mono text-xs text-mutedSlate">${activeItem.year}</span>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-azureTint border border-skyPrimary/25 flex items-center justify-center text-skyPrimary text-2xl">
+            <i class="fa-solid ${activeItem.icon}"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold text-deepOcean">${activeItem.title}</h3>
+            <p class="text-sm text-skyPrimary font-semibold mt-1">${activeItem.institution}</p>
+          </div>
+          <p class="text-sm sm:text-base text-mutedSlate leading-relaxed pt-2">
+            ${activeItem.description}
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-skyPrimary/15 flex items-center justify-between text-xs font-mono text-mutedSlate">
+          <span>Rosemarie I. Vedra</span>
+          <span class="text-skyPrimary">Click any item to inspect →</span>
+        </div>
+      `;
+
+      listContainer.innerHTML = achievementsData.map((item, index) => {
+        const isSelected = index === currentAchievementIdx;
+        return `
+          <button onclick="selectAchievement(${index})" class="w-full text-left p-5 rounded-3xl border transition flex items-center justify-between gap-3 ${
+            isSelected
+              ? 'bg-skyPrimary text-white border-skyPrimary shadow-sky-glow'
+              : 'bg-white border-skyPrimary/15 text-deepOcean hover:border-skyPrimary/40'
+          }">
+            <div class="flex items-center gap-3.5">
+              <span class="font-mono text-xs ${isSelected ? 'text-sky-200 font-bold' : 'text-skyPrimary'}">0${index + 1}</span>
+              <div>
+                <p class="font-display font-bold text-lg leading-tight">${item.title}</p>
+                <p class="text-xs mt-0.5 ${isSelected ? 'text-sky-100' : 'text-mutedSlate'}">${item.year}</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs ${isSelected ? 'text-white' : 'text-skyPrimary/40'}"></i>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAchievement(index) {
+      currentAchievementIdx = index;
+      renderAchievements();
+    }
+
+    document.getElementById('prev-achievement').addEventListener('click', () => {
+      currentAchievementIdx = (currentAchievementIdx - 1 + achievementsData.length) % achievementsData.length;
+      renderAchievements();
+    });
+
+    document.getElementById('next-achievement').addEventListener('click', () => {
+      currentAchievementIdx = (currentAchievementIdx + 1) % achievementsData.length;
+      renderAchievements();
+    });
+
+    renderAchievements();
+
+    // 9. Hobbies & Aspirations Switcher
+    function switchHobbyView(mode) {
+      const currentGrid = document.getElementById('hobbies-current');
+      const tryGrid = document.getElementById('hobbies-try');
+      const tabCurrent = document.getElementById('tab-current-hobbies');
+      const tabTry = document.getElementById('tab-future-hobbies');
+
+      if (mode === 'current') {
+        currentGrid.classList.remove('hidden');
+        tryGrid.classList.add('hidden');
+        tabCurrent.className = 'px-5 py-2 rounded-full text-xs font-semibold bg-skyPrimary text-white transition';
+        tabTry.className = 'px-5 py-2 rounded-full text-xs font-medium text-mutedSlate hover:text-deepOcean transition';
+      } else {
+        currentGrid.classList.add('hidden');
+        tryGrid.classList.remove('hidden');
+        tabTry.className = 'px-5 py-2 rounded-full text-xs font-semibold bg-skyPrimary text-white transition';
+        tabCurrent.className = 'px-5 py-2 rounded-full text-xs font-medium text-mutedSlate hover:text-deepOcean transition';
+      }
+    }
+
+    // 10. Section Verification
+    function runLinkDiagnostics() {
+      const requiredIds = ['home', 'about', 'education', 'skills', 'experiences', 'achievements', 'hobbies', 'goals', 'community'];
+      const missing = requiredIds.filter(id => !document.getElementById(id));
+      if (missing.length === 0) {
+        showToast('All 9 Sections Verified!', 'Every navigation link and section for Rosemarie I. Vedra is complete.');
+      } else {
+        showToast('Check Sections', `Missing IDs: ${missing.join(', ')}`, 'fa-triangle-exclamation');
+      }
+    }
+  </script>
+</body>
+</html>
